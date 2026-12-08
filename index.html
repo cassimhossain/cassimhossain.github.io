@@ -1,936 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Qasim Mushtaq — Robotics & AI Engineer, Educator, Technical Writer</title>
-  <meta name="description" content="Qasim Mushtaq — mechanical & robotics engineer (NUST) building practical AI tools, training 500+ people in AI and robotics across Pakistan, and writing technical documentation on robotics, embedded systems, and AI." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://cassimhossain.github.io/" />
-  <meta property="og:title" content="Qasim Mushtaq — Robotics & AI Engineer, Educator, Technical Writer" />
-  <meta property="og:description" content="Mechanical/robotics engineer (NUST) building practical AI tools, training 500+ people in AI and robotics across Pakistan, and writing technical documentation." />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Qasim Mushtaq — Robotics & AI Engineer, Educator, Technical Writer" />
-  <meta name="twitter:description" content="Mechanical/robotics engineer (NUST) building practical AI tools and writing technical documentation on robotics, embedded systems, and AI." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23060E1F'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' font-weight='bold' fill='%2360A5FA' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E" />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:   #060E1F;
-      --navy2:  #0B1829;
-      --navy3:  #0F2240;
-      --blue:   #1A56DB;
-      --lblue:  #3B82F6;
-      --glow:   #60A5FA;
-      --ice:    #BAE6FD;
-      --white:  #F0F6FF;
-      --grey:   #94A3B8;
-      --text:   #ABBACD;
-      --dgrey:  #334155;
-      --accent: #F59E0B;
-      --green:  #10B981;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--navy);
-      color: var(--white);
-      font-family: 'DM Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Custom cursor — desktop/mouse only, never hides the real cursor on touch */
-    @media (pointer: fine) {
-      body { cursor: none; }
-    }
-    .cursor {
-      width: 8px; height: 8px;
-      background: var(--glow);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transition: transform 0.1s ease;
-    }
-    .cursor-ring {
-      width: 32px; height: 32px;
-      border: 1px solid rgba(96,165,250,0.4);
-      border-radius: 50%;
-      position: fixed; top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transition: transform 0.15s ease, width 0.2s, height 0.2s, border-color 0.2s;
-    }
-    @media (pointer: coarse) {
-      .cursor, .cursor-ring { display: none; }
-    }
-
-    /* ── NOISE OVERLAY ─────────────────────────── */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 1; opacity: 0.5;
-    }
-
-    /* ── MOUNTAIN BACKGROUND SVG ───────────────── */
-    .mountain-bg {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      height: 55vh;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.07;
-    }
-
-    /* ── GRID LINES ────────────────────────────── */
-    .grid-bg {
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(rgba(26,86,219,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(26,86,219,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none; z-index: 0;
-    }
-
-    /* ── NAV ───────────────────────────────────── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 20px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      background: linear-gradient(to bottom, rgba(6,14,31,0.95), transparent);
-      backdrop-filter: blur(8px);
-    }
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800; font-size: 1.1rem;
-      letter-spacing: 0.08em;
-      color: var(--white);
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--glow); }
-    .nav-links { display: flex; gap: 36px; list-style: none; }
-    .nav-links a {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.75rem; letter-spacing: 0.1em;
-      color: var(--grey); text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--glow); }
-
-    /* ── HERO ──────────────────────────────────── */
-    .hero {
-      position: relative; z-index: 2;
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      justify-content: center;
-      padding: 120px 48px 80px;
-      max-width: 1100px; margin: 0 auto;
-    }
-    .hero-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem; letter-spacing: 0.18em;
-      color: var(--glow); text-transform: uppercase;
-      margin-bottom: 28px;
-      display: flex; align-items: center; gap: 12px;
-      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
-    }
-    .hero-tag::before {
-      content: '';
-      display: block; width: 32px; height: 1px;
-      background: var(--glow);
-    }
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(3rem, 7vw, 6.5rem);
-      line-height: 1.0;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
-    }
-    h1 .line2 {
-      color: transparent;
-      -webkit-text-stroke: 1px rgba(96,165,250,0.5);
-    }
-    h1 .line3 { color: var(--glow); }
-
-    .hero-sub {
-      margin-top: 32px;
-      max-width: 560px;
-      font-size: 1.05rem;
-      line-height: 1.75;
-      color: var(--text);
-      opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
-    }
-    .hero-sub strong { color: var(--white); font-weight: 500; }
-
-    .hero-ctas {
-      margin-top: 48px;
-      display: flex; gap: 16px; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--blue);
-      color: var(--white);
-      padding: 14px 28px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem; letter-spacing: 0.08em;
-      text-decoration: none; text-transform: uppercase;
-      border: none; cursor: none;
-      transition: background 0.2s, transform 0.2s;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    }
-    .btn-primary:hover { background: var(--lblue); transform: translateY(-2px); }
-    .btn-ghost {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: transparent;
-      color: var(--grey);
-      padding: 13px 28px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.78rem; letter-spacing: 0.08em;
-      text-decoration: none; text-transform: uppercase;
-      border: 1px solid var(--dgrey); cursor: none;
-      transition: border-color 0.2s, color 0.2s, transform 0.2s;
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    }
-    .btn-ghost:hover { border-color: var(--glow); color: var(--glow); transform: translateY(-2px); }
-
-    .hero-stats {
-      margin-top: 72px;
-      display: flex; gap: 48px; flex-wrap: wrap;
-      padding-top: 40px;
-      border-top: 1px solid rgba(96,165,250,0.1);
-      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
-    }
-    .stat-item { display: flex; flex-direction: column; gap: 6px; }
-    .stat-num {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.2rem; font-weight: 800;
-      color: var(--white); line-height: 1;
-    }
-    .stat-num span { color: var(--glow); }
-    .stat-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; letter-spacing: 0.12em;
-      color: var(--grey); text-transform: uppercase;
-    }
-
-    /* ── SECTIONS ──────────────────────────────── */
-    section {
-      position: relative; z-index: 2;
-      max-width: 1100px; margin: 0 auto;
-      padding: 100px 48px;
-    }
-    .section-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; letter-spacing: 0.2em;
-      color: var(--glow); text-transform: uppercase;
-      margin-bottom: 16px;
-      display: flex; align-items: center; gap: 12px;
-    }
-    .section-label::before {
-      content: '';
-      display: block; width: 24px; height: 1px;
-      background: var(--glow);
-    }
-    h2 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800; letter-spacing: -0.02em;
-      margin-bottom: 48px; line-height: 1.1;
-    }
-    h2 em { font-style: normal; color: var(--glow); }
-
-    /* ── ABOUT ─────────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px; align-items: start;
-    }
-    .about-text p {
-      font-size: 1rem; line-height: 1.8;
-      color: var(--text); margin-bottom: 20px;
-    }
-    .about-text p strong { color: var(--white); font-weight: 500; }
-    .about-text p .highlight {
-      color: var(--glow);
-      font-family: 'DM Mono', monospace;
-      font-size: 0.9em;
-    }
-
-    .about-card {
-      background: var(--navy2);
-      border: 1px solid rgba(96,165,250,0.1);
-      padding: 32px;
-      clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
-    }
-    .about-card-title {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; letter-spacing: 0.15em;
-      color: var(--glow); text-transform: uppercase;
-      margin-bottom: 20px;
-    }
-    .skill-tags {
-      display: flex; flex-wrap: wrap; gap: 8px;
-    }
-    .skill-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem; letter-spacing: 0.05em;
-      color: var(--grey);
-      padding: 6px 12px;
-      border: 1px solid var(--dgrey);
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .skill-tag:hover { border-color: var(--glow); color: var(--glow); }
-
-    /* ── PROJECTS ──────────────────────────────── */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 24px;
-    }
-    .project-card {
-      background: var(--navy2);
-      border: 1px solid rgba(96,165,250,0.08);
-      padding: 32px;
-      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-      transition: border-color 0.25s, transform 0.25s;
-      text-decoration: none; color: inherit;
-      display: block;
-    }
-    .project-card:hover {
-      border-color: rgba(96,165,250,0.35);
-      transform: translateY(-4px);
-    }
-    .project-card.featured {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 40px; align-items: center;
-      border-color: rgba(96,165,250,0.2);
-      background: linear-gradient(135deg, var(--navy2), var(--navy3));
-    }
-    .project-status {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem; letter-spacing: 0.15em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      display: inline-block;
-      margin-bottom: 16px;
-    }
-    .status-live { color: var(--green); border: 1px solid rgba(16,185,129,0.3); background: rgba(16,185,129,0.06); }
-    .status-building { color: var(--accent); border: 1px solid rgba(245,158,11,0.3); background: rgba(245,158,11,0.06); }
-    .status-research { color: #C084FC; border: 1px solid rgba(192,132,252,0.3); background: rgba(192,132,252,0.06); }
-
-    /* Filter tabs */
-    .filter-tabs {
-      display: flex; gap: 8px; margin-bottom: 36px; flex-wrap: wrap;
-    }
-    .filter-btn {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.7rem; letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 8px 18px;
-      background: transparent;
-      color: var(--grey);
-      border: 1px solid var(--dgrey);
-      cursor: none;
-      transition: all 0.2s;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      border-color: var(--glow);
-      color: var(--glow);
-      background: rgba(96,165,250,0.06);
-    }
-    .project-card.hidden { display: none; }
-
-    /* Highlight items inside project cards */
-    .project-highlights {
-      margin: 14px 0 0;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .highlight-item {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem;
-      color: var(--grey);
-      padding-left: 14px;
-      position: relative;
-      line-height: 1.5;
-    }
-    .highlight-item::before {
-      content: '→';
-      position: absolute; left: 0;
-      color: var(--glow);
-    }
-    .project-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.4rem; font-weight: 700;
-      margin-bottom: 12px; line-height: 1.2;
-    }
-    .project-desc {
-      font-size: 0.9rem; line-height: 1.7;
-      color: var(--text); margin-bottom: 20px;
-    }
-    .project-stack {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
-    .stack-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.65rem;
-      color: var(--glow);
-      padding: 3px 8px;
-      background: rgba(96,165,250,0.07);
-      border: 1px solid rgba(96,165,250,0.15);
-    }
-    .project-visual {
-      background: var(--navy3);
-      border: 1px solid rgba(96,165,250,0.1);
-      padding: 24px;
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--grey);
-      line-height: 1.8;
-    }
-    .project-visual .token-key   { color: #7DD3FC; }
-    .project-visual .token-str   { color: #86EFAC; }
-    .project-visual .token-num   { color: #FCA5A5; }
-    .project-visual .token-punct { color: #94A3B8; }
-
-    /* ── EXPERIENCE ────────────────────────────── */
-    .exp-list { display: flex; flex-direction: column; gap: 2px; }
-    .exp-item {
-      display: grid;
-      grid-template-columns: 180px 1fr;
-      gap: 32px;
-      padding: 32px 0;
-      border-bottom: 1px solid rgba(96,165,250,0.07);
-      align-items: start;
-    }
-    .exp-meta { display: flex; flex-direction: column; gap: 6px; }
-    .exp-period {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; letter-spacing: 0.08em;
-      color: var(--glow);
-    }
-    .exp-company {
-      font-size: 0.82rem; color: var(--grey);
-      line-height: 1.4;
-    }
-    .exp-content {}
-    .exp-role {
-      font-family: 'Syne', sans-serif;
-      font-size: 1.15rem; font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .exp-desc {
-      font-size: 0.88rem; line-height: 1.7;
-      color: var(--text);
-    }
-    .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .exp-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.63rem;
-      color: var(--dgrey);
-      padding: 3px 8px;
-      border: 1px solid var(--dgrey);
-    }
-
-    /* ── CONTACT ───────────────────────────────── */
-    .contact-inner {
-      background: linear-gradient(135deg, var(--navy2), var(--navy3));
-      border: 1px solid rgba(96,165,250,0.15);
-      padding: 64px;
-      text-align: center;
-      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
-    }
-    .contact-inner h2 { margin-bottom: 16px; }
-    .contact-inner p {
-      font-size: 1rem; color: var(--text);
-      max-width: 480px; margin: 0 auto 40px;
-      line-height: 1.7;
-    }
-    .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-
-    /* ── FOOTER ────────────────────────────────── */
-    footer {
-      position: relative; z-index: 2;
-      border-top: 1px solid rgba(96,165,250,0.07);
-      padding: 32px 48px;
-      display: flex; justify-content: space-between; align-items: center;
-      max-width: 1100px; margin: 0 auto;
-    }
-    footer p {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.68rem; color: var(--dgrey);
-      letter-spacing: 0.08em;
-    }
-    footer a { color: var(--glow); text-decoration: none; }
-
-    /* ── DIVIDER ───────────────────────────────── */
-    .divider {
-      position: relative; z-index: 2;
-      height: 1px;
-      background: linear-gradient(to right, transparent, rgba(96,165,250,0.15), transparent);
-    }
-
-    /* ── ANIMATIONS ────────────────────────────── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50%       { transform: translateY(-8px); }
-    }
-    .float { animation: float 4s ease-in-out infinite; }
-
-    /* ── SCROLLBAR ─────────────────────────────── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--navy); }
-    ::-webkit-scrollbar-thumb { background: var(--dgrey); border-radius: 2px; }
-
-    /* ── RESPONSIVE ────────────────────────────── */
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .hero { padding: 100px 24px 60px; }
-      section { padding: 60px 24px; }
-      .about-grid { grid-template-columns: 1fr; }
-      .project-card.featured { grid-template-columns: 1fr; }
-      .exp-item { grid-template-columns: 1fr; gap: 8px; }
-      .contact-inner { padding: 40px 24px; }
-      footer { flex-direction: column; gap: 12px; text-align: center; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qasim Mushtaq · Robotics & AI engineer, founder and teacher</title>
+<meta name="description" content="Qasim Mushtaq: founder of Makewell Institute, BTEC IT Level 3 teacher at Pak-Turk Maarif, MSc Robotics & AI (NUST). I build teaching platforms and AI tools, and teach people to build their own.">
+<link rel="canonical" href="https://qasim.makewellinstitute.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qasim.makewellinstitute.com/">
+<meta property="og:title" content="Qasim Mushtaq · Robotics & AI engineer, founder and teacher">
+<meta property="og:description" content="Founder of Makewell Institute and BTEC IT teacher. I build teaching platforms and AI tools, and teach people to build their own.">
+<meta property="og:image" content="https://qasim.makewellinstitute.com/assets/img/qasim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314232D'/%3E%3Ctext x='32' y='45' font-size='40' font-family='Georgia,serif' font-style='italic' fill='%23FAFAF7' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Qasim Mushtaq","url":"https://qasim.makewellinstitute.com/","image":"https://qasim.makewellinstitute.com/assets/img/qasim.jpg","jobTitle":"Founder and Director, Makewell Institute","worksFor":[{"@type":"EducationalOrganization","name":"Makewell Institute","url":"https://makewellinstitute.com/"},{"@type":"School","name":"Pak-Turk Maarif International Schools"}],"alumniOf":"National University of Sciences and Technology (NUST)","address":{"@type":"PostalAddress","addressLocality":"Islamabad","addressCountry":"PK"},"sameAs":["https://github.com/cassimhossain","https://linkedin.com/in/qasimushtaq"]}</script>
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#work">Skip to my work</a>
 
-  <!-- Cursor -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Qasim Mushtaq, back to top"><i>Q</i>Qasim Mushtaq</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a><a href="#projects">AI & research</a><a href="#teaching">Teaching</a><a href="#experience">Experience</a>
+    </nav>
+    <a class="btn solid" href="#contact">Get in touch</a>
+  </div>
+</header>
 
-  <!-- Background elements -->
-  <div class="grid-bg"></div>
-  <svg class="mountain-bg" viewBox="0 0 1440 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <polygon points="0,500 180,200 320,350 480,100 600,280 720,50 840,220 960,140 1080,300 1200,80 1320,260 1440,160 1440,500" fill="#1A56DB"/>
-    <polygon points="0,500 240,280 400,380 560,180 680,320 800,120 920,260 1040,180 1160,340 1280,140 1440,220 1440,500" fill="#0B1829" opacity="0.7"/>
-  </svg>
-
-  <!-- Nav -->
-  <nav>
-    <a href="#" class="nav-logo">QASIM<span>MUSHTAQ</span></a>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#writing">Writing</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
-
-  <!-- Hero -->
-  <div class="hero">
-    <div class="hero-tag">Islamabad, Pakistan &nbsp;·&nbsp; Robotics & AI &nbsp;·&nbsp; Technical Writing</div>
-    <h1>
-      <div>Qasim</div>
-      <div class="line2">Mushtaq</div>
-      <div class="line3">_</div>
-    </h1>
-    <p class="hero-sub">
-      <strong>Mechanical Engineer turned AI builder and educator.</strong> Completing my MSc in Robotics &amp; AI at <span class="highlight">NUST</span>. Senior STEAM Trainer at <span class="highlight">LearnOBots</span>, training 500+ people in AI and robotics across Pakistan — and writing technical documentation on how it all works.
-    </p>
-    <div class="hero-ctas">
-      <a href="https://ai-meetingsimplify.streamlit.app" target="_blank" class="btn-primary">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
-        Live Demo
-      </a>
-      <a href="https://linkedin.com/in/qasimushtaq" target="_blank" class="btn-ghost">
-        LinkedIn
-      </a>
-      <a href="mailto:cassimhossain@gmail.com" class="btn-ghost">
-        Get in Touch
-      </a>
+<main>
+<section class="hero" aria-labelledby="hi">
+  <div class="wrap">
+    <div>
+      <p class="kick">Islamabad · Robotics, AI and teaching</p>
+      <h1 id="hi">I build things that <em>teach</em>, and teach people to build.</h1>
+      <p class="lede">Mechanical engineer turned AI builder. I founded Makewell Institute, teach BTEC IT at Pak-Turk Maarif, and make the software my classrooms run on, from lesson platforms to circuit simulators.</p>
+      <ul class="roles">
+        <li><b>Now</b>Founder and Director, Makewell Institute</li>
+        <li><b>Now</b>BTEC IT Level 3 teacher, Pak-Turk Maarif International Schools</li>
+        <li><b>Study</b>MSc Robotics & AI, NUST · BE Mechanical Engineering, NUST</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my work</a>
+        <a class="btn line" href="mailto:cassimhossain@gmail.com">cassimhossain@gmail.com</a>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <div class="stat-num">500<span>+</span></div>
-        <div class="stat-label">Students Trained</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">2<span>+</span></div>
-        <div class="stat-label">Years in EdTech</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">1</div>
-        <div class="stat-label">Live AI Product</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num">0<span>₨</span></div>
-        <div class="stat-label">Cost to Run Demo</div>
-      </div>
+    <figure class="portrait">
+      <img src="assets/img/qasim.jpg" width="600" height="600" alt="Portrait of Qasim Mushtaq" fetchpriority="high">
+      <figcaption>Open to AI, robotics and EdTech work</figcaption>
+    </figure>
+  </div>
+  <div class="wrap stats">
+    <div><b>500+</b><span>students, teachers and professionals trained</span></div>
+    <div><b>4</b><span>teaching platforms built and in daily use</span></div>
+    <div><b>1,112</b><span>BTEC lesson slides, with a plan for every one</span></div>
+    <div><b>97</b><span>ready-made circuits in Circuit Lab</span></div>
+  </div>
+</section>
+
+<section class="alt" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kick">Selected work</p><h2 id="work-h">Platforms I've <em>built and run</em></h2></div>
+      <p class="lede">Every one of these is in real use by my students, teachers or learners, not a demo.</p>
+    </div>
+    <div class="work">
+
+      <article class="case rv">
+        <a class="shot" href="https://makewellinstitute.com/" target="_blank" rel="noopener"><img src="assets/img/shot-makewell.jpg" width="1200" height="750" loading="lazy" alt="The Makewell Institute website"></a>
+        <div>
+          <p class="meta">Founder and Director</p>
+          <h3>Makewell Institute</h3>
+          <p>An AI, IT and robotics institute with one path from a child's first robot to paid work. I designed the courses, train the instructors and built the brand and website.</p>
+          <ul class="facts">
+            <li>Four steps: Kids (8 to 14), Skills, AI for Earning, and a Studio for paid client work</li>
+            <li>Three 8-week core courses; never more than 15 in a class</li>
+            <li>Labs and clubs inside schools and communities, plus teacher training</li>
+          </ul>
+          <div class="links"><a class="go" href="https://makewellinstitute.com/" target="_blank" rel="noopener">Visit makewellinstitute.com</a></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <a class="shot" href="https://btec.makewellinstitute.com/" target="_blank" rel="noopener"><img src="assets/img/shot-btec.jpg" width="1200" height="750" loading="lazy" alt="BTEC Hub showing every weekly lesson as a card"></a>
+        <div>
+          <p class="meta">Built for my classroom</p>
+          <h3>BTEC Hub</h3>
+          <p>The platform I teach Pearson BTEC International Level 3 IT from: every week's slides, a minute-by-minute lesson plan and the assessment criteria, presented straight from the browser.</p>
+          <ul class="facts">
+            <li>27 weekly lessons for Unit 10 Big Data and Unit 21 Artificial Intelligence</li>
+            <li>Classroom player with phase timer, filmstrip, zoom and a full-screen present mode</li>
+            <li>React, TypeScript and Vite, with a desktop app built on Electron</li>
+          </ul>
+          <div class="links"><a class="go" href="https://btec.makewellinstitute.com/" target="_blank" rel="noopener">Open BTEC Hub</a></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <a class="shot" href="https://circuitlab.makewellinstitute.com/" target="_blank" rel="noopener"><img src="assets/img/shot-circuit.jpg" width="1200" height="750" loading="lazy" alt="Circuit Lab, a library of ready-made Arduino circuits"></a>
+        <div>
+          <p class="meta">Robotics & AI club platform</p>
+          <h3>BotBench</h3>
+          <p>Everything a robotics and AI club needs: projects with lesson plans and slide decks, a circuit simulator students can wire and code in, and a coding lab that runs in the browser.</p>
+          <ul class="facts">
+            <li>Circuit Lab: 97 ready-made circuits, 157 parts, Arduino Uno, Nano, Mega and ESP32</li>
+            <li>Code Lab: Python, web and turtle activities with worked examples</li>
+            <li>Teacher guides, quizzes and progress for every activity</li>
+          </ul>
+          <div class="links"><a class="go" href="https://circuitlab.makewellinstitute.com/" target="_blank" rel="noopener">Try Circuit Lab</a><a href="https://codelab.makewellinstitute.com/" target="_blank" rel="noopener">Try Code Lab</a></div>
+        </div>
+      </article>
+
+      <article class="case rv">
+        <div class="shot mock" aria-hidden="true">
+          <div class="att">
+            <header><span>BTEC-II · IT · Unit 21</span><span>Mon</span></header>
+            <div class="row"><span>Student 01</span><span class="p">Present</span></div>
+            <div class="row"><span>Student 02</span><span class="p">Present</span></div>
+            <div class="row"><span>Student 03</span><span class="l">Late</span></div>
+            <div class="row"><span>Student 04</span><span class="a">Absent</span></div>
+            <footer>Saved · report ready</footer>
+          </div>
+        </div>
+        <div>
+          <p class="meta">In daily use at school</p>
+          <h3>School attendance system</h3>
+          <p>A lightweight attendance manager for the BTEC (IT and Business) and Cambridge (IGCSE to A2) programmes. Teachers mark a class in seconds and reports come out ready to send.</p>
+          <ul class="facts">
+            <li>Level, course, subject and date in four taps</li>
+            <li>Runs as a static site: no server, no database, no build step</li>
+            <li>Per-student and per-class reports for coordinators</li>
+          </ul>
+          <div class="links"><a class="go" href="https://github.com/cassimhossain/cambridge-attendance-system" target="_blank" rel="noopener">See the code</a></div>
+        </div>
+      </article>
+
     </div>
   </div>
+</section>
 
-  <div class="divider"></div>
-
-  <!-- About -->
-  <section id="about">
-    <div class="section-label">About</div>
-    <h2>Engineer. <em>Builder.</em> Teacher.</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I sit at an intersection most people never reach. I have a <strong>Mechanical Engineering degree from NUST</strong>, I'm completing my <strong>MSc in Robotics and AI</strong>, and I've spent two years proving that complex AI knowledge can be made accessible — at scale, across every kind of institution Pakistan has.</p>
-        <p>That combination means I approach AI not as an abstraction but as a <strong>system that has to work reliably</strong> in the real world — with real constraints, real failure modes, and real humans on the other end.</p>
-        <p>I build practical tools with that same discipline. Not demos. Not MVPs that break in front of users. Things that actually work — and I write about how they work, clearly enough for anyone to follow.</p>
-        <p>Pakistan has one of the youngest populations on earth. The engineers being built today will define the next decade. That is what the education side of my work is about.</p>
-      </div>
-      <div>
-        <div class="about-card" style="margin-bottom:20px;">
-          <div class="about-card-title">Technical Stack</div>
-          <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">LangChain</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">Groq API</span>
-            <span class="skill-tag">Whisper</span>
-            <span class="skill-tag">OpenCV</span>
-            <span class="skill-tag">TensorFlow</span>
-            <span class="skill-tag">Arduino</span>
-            <span class="skill-tag">ESP32</span>
-            <span class="skill-tag">Raspberry Pi</span>
-            <span class="skill-tag">ROS</span>
-            <span class="skill-tag">SolidWorks</span>
-            <span class="skill-tag">ANSYS</span>
-            <span class="skill-tag">PID Control</span>
-            <span class="skill-tag">Vector DBs</span>
-          </div>
-        </div>
-        <div class="about-card">
-          <div class="about-card-title">Currently</div>
-          <div class="skill-tags">
-            <span class="skill-tag" style="color:var(--green);border-color:rgba(16,185,129,0.3)">MSc Robotics & AI — NUST</span>
-            <span class="skill-tag" style="color:var(--green);border-color:rgba(16,185,129,0.3)">Sr. STEAM Trainer — LearnOBots</span>
-            <span class="skill-tag" style="color:var(--glow);border-color:rgba(96,165,250,0.3)">Open to: Technical writing</span>
-            <span class="skill-tag" style="color:var(--accent);border-color:rgba(245,158,11,0.3)">Open to: AI/automation projects</span>
-          </div>
-        </div>
-      </div>
+<section id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kick">AI & research</p><h2 id="proj-h">Smaller builds, <em>from scratch</em></h2></div>
+      <p class="lede">Tools and research from my MSc and my own time. The code for each is on GitHub.</p>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- Projects -->
-  <section id="projects">
-    <div class="section-label">Projects</div>
-    <h2>Things I've <em>Built</em></h2>
-
-    <!-- Filter tabs -->
-    <div class="filter-tabs">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="production">Production</button>
-      <button class="filter-btn" data-filter="research">Research</button>
-      <button class="filter-btn" data-filter="building">In Progress</button>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- Featured — AI Meeting Summarizer -->
-      <a href="https://ai-meetingsimplify.streamlit.app" target="_blank" class="project-card featured" data-cat="production">
-        <div>
-          <span class="project-status status-live">Live in Production</span>
-          <div class="project-title">AI Meeting Summarizer</div>
-          <div class="project-desc">Upload any meeting audio or video. Transcribes with local Whisper, sends transcript to LLaMA 3.3 70B via Groq, and extracts action items, decisions, owners, due dates, and open questions — then generates a downloadable PDF report. 100% free stack. Audio never leaves your machine.</div>
-          <div class="project-stack">
-            <span class="stack-tag">Python</span>
-            <span class="stack-tag">Whisper</span>
-            <span class="stack-tag">Groq</span>
-            <span class="stack-tag">LLaMA 3.3 70B</span>
-            <span class="stack-tag">Streamlit</span>
-            <span class="stack-tag">ReportLab</span>
-            <span class="stack-tag">FFmpeg</span>
-          </div>
-        </div>
-        <div class="project-visual">
-          <div><span class="token-punct">{</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"meeting_title"</span><span class="token-punct">:</span> <span class="token-str">"Blueprint AI Weekly Sync"</span><span class="token-punct">,</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"action_items"</span><span class="token-punct">:</span> <span class="token-num">5</span><span class="token-punct">,</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"decisions"</span><span class="token-punct">:</span> <span class="token-num">2</span><span class="token-punct">,</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"open_questions"</span><span class="token-punct">:</span> <span class="token-num">1</span><span class="token-punct">,</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"pdf_generated"</span><span class="token-punct">:</span> <span class="token-str">"true"</span><span class="token-punct">,</span></div>
-          <div>&nbsp;&nbsp;<span class="token-key">"model"</span><span class="token-punct">:</span> <span class="token-str">"llama-3.3-70b-versatile"</span></div>
-          <div><span class="token-punct">}</span></div>
-        </div>
+    <div class="grid">
+      <a class="card rv" href="https://ai-meetingsimplify.streamlit.app" target="_blank" rel="noopener">
+        <span class="tag live">Live</span><h3>AI Meeting Summarizer</h3>
+        <p>Upload a meeting recording. Whisper transcribes it on your machine, LLaMA 3.3 70B pulls out decisions, owners and due dates, and you get a PDF report.</p>
+        <div class="chips"><span>Whisper</span><span>Groq</span><span>Streamlit</span></div>
       </a>
-
-      <!-- Neural Network Autograd Engine -->
-      <div class="project-card" data-cat="research">
-        <span class="project-status status-research">MSc Research — NUST</span>
-        <div class="project-title">Neural Network Autograd Engine</div>
-        <div class="project-desc">Built a complete automatic differentiation engine in pure Python — no libraries, no shortcuts. Implements the full forward and backward pass of a computational graph from scalar Value nodes through to a working multi-layer perceptron trained with gradient descent.</div>
-        <div class="project-highlights">
-          <div class="highlight-item">Computational graph construction &amp; topological sorting</div>
-          <div class="highlight-item">Chain rule gradient accumulation through backward passes</div>
-          <div class="highlight-item">tanh, ReLU, sigmoid with analytical gradients</div>
-          <div class="highlight-item">Neuron, Layer, and MLP architecture from scratch</div>
-        </div>
-        <div class="project-stack" style="margin-top:16px">
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">Deep Learning</span>
-          <span class="stack-tag">Backpropagation</span>
-          <span class="stack-tag">Autograd</span>
-          <span class="stack-tag">Neural Networks</span>
-        </div>
-      </div>
-
-      <!-- fNIRS BCI -->
-      <div class="project-card" data-cat="research">
-        <span class="project-status status-research">MSc Research — NUST</span>
-        <div class="project-title">fNIRS Motor Activity Classification</div>
-        <div class="project-desc">ML pipeline to classify hand-grip motor activity versus rest states using functional near-infrared spectroscopy — a non-invasive neuroimaging modality measuring cortical haemodynamic responses. Achieved 72.9% classification accuracy under Leave-One-Subject-Out cross-validation.</div>
-        <div class="project-highlights">
-          <div class="highlight-item">SVM with RBF kernel — 72.9% accuracy (LOSO CV)</div>
-          <div class="highlight-item">HbO and HbR feature extraction: mean, variance, slope, peak amplitude</div>
-          <div class="highlight-item">Bandpass filtering, baseline correction, motion artefact removal</div>
-          <div class="highlight-item">KNN benchmarked against SVM for comparative analysis</div>
-        </div>
-        <div class="project-stack" style="margin-top:16px">
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">SVM</span>
-          <span class="stack-tag">KNN</span>
-          <span class="stack-tag">Signal Processing</span>
-          <span class="stack-tag">BCI</span>
-          <span class="stack-tag">fNIRS</span>
-          <span class="stack-tag">Scikit-learn</span>
-        </div>
-      </div>
-
-      <!-- Knowledge Chatbot -->
-      <div class="project-card" data-cat="building">
-        <span class="project-status status-building">In Progress</span>
-        <div class="project-title">Internal Knowledge Chatbot</div>
-        <div class="project-desc">Upload company docs, SOPs, and FAQs. Ask questions in plain English. Instant answers from your own data using RAG architecture and a local vector database.</div>
-        <div class="project-stack">
-          <span class="stack-tag">LangChain</span>
-          <span class="stack-tag">ChromaDB</span>
-          <span class="stack-tag">FastAPI</span>
-          <span class="stack-tag">Groq</span>
-        </div>
-      </div>
-
-      <!-- Automated Reports -->
-      <div class="project-card" data-cat="building">
-        <span class="project-status status-building">In Progress</span>
-        <div class="project-title">Automated Report Pipeline</div>
-        <div class="project-desc">Replace manually generated weekly reports with automated pipelines that pull data, summarise it with AI, and deliver formatted reports on a schedule — zero human effort required.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Python</span>
-          <span class="stack-tag">n8n</span>
-          <span class="stack-tag">LLaMA 3.3</span>
-          <span class="stack-tag">Pandas</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- Writing -->
-  <section id="writing">
-    <div class="section-label">Writing</div>
-    <h2>Things I've <em>Explained</em></h2>
-
-    <div class="projects-grid">
-
-      <!--
-        HOW TO ADD A NEW ARTICLE CARD:
-        1. Write the piece using /writing/template.html as your starting point.
-        2. Save it as /writing/your-article-slug.html
-        3. Copy one <a class="project-card"> block below, update the href,
-           status label, title, description, and tags.
-        4. Newest piece goes first.
-      -->
-
-      <a href="writing/autonomous-navigation-vehicle.html" class="project-card" data-cat="all">
-        <span class="project-status status-building">Draft — publishing soon</span>
-        <div class="project-title">Building a PID-Controlled Autonomous Navigation Vehicle</div>
-        <div class="project-desc">An Arduino/ESP32 build with real-time ultrasonic obstacle detection and PID-based path-following — from hardware setup through tuning the control loop, with the working code and what I'd change next time.</div>
-        <div class="project-stack">
-          <span class="stack-tag">Arduino</span>
-          <span class="stack-tag">ESP32</span>
-          <span class="stack-tag">PID Control</span>
-          <span class="stack-tag">Robotics</span>
-        </div>
+      <a class="card rv" href="https://github.com/cassimhossain/autograd-from-scratch" target="_blank" rel="noopener">
+        <span class="tag">MSc research · NUST</span><h3>Autograd engine from scratch</h3>
+        <p>Automatic differentiation in NumPy only, no PyTorch or TensorFlow: computational graph, backward pass and a working network.</p>
+        <p class="num">98.34%<small>MNIST accuracy</small></p>
       </a>
-
+      <a class="card rv" href="https://github.com/cassimhossain/AIforBrain" target="_blank" rel="noopener">
+        <span class="tag">MSc research · NUST</span><h3>fNIRS motor activity classification</h3>
+        <p>Classifying hand-grip versus rest from brain-imaging signals, with filtering, HbO/HbR features and SVM against KNN.</p>
+        <p class="num">72.9%<small>leave-one-subject-out</small></p>
+      </a>
+      <a class="card rv" href="https://github.com/cassimhossain/rag-knowledge-chatbot" target="_blank" rel="noopener">
+        <span class="tag">Open source</span><h3>Internal knowledge chatbot</h3>
+        <p>Drop in PDFs, text or markdown and ask questions in plain English. It answers only from your documents, with tests running on every change.</p>
+        <div class="chips"><span>RAG</span><span>LangChain</span><span>ChromaDB</span></div>
+      </a>
+      <a class="card rv" href="https://github.com/cassimhossain/rubiks-cube-solver" target="_blank" rel="noopener">
+        <span class="tag">Open source</span><h3>Rubik's cube solver, 3×3 and 4×4</h3>
+        <p>Paint your scrambled cube onto a net, watch a 3D model update, and get an animated move list back to solved. All in the browser.</p>
+        <div class="chips"><span>JavaScript</span><span>3D</span><span>Algorithms</span></div>
+      </a>
+      <a class="card rv" href="https://github.com/cassimhossain/esp32-4wd-wifi-car" target="_blank" rel="noopener">
+        <span class="tag">Hardware</span><h3>ESP32 4WD Wi-Fi car</h3>
+        <p>A tank-steered robot car driven from a phone browser over its own Wi-Fi hotspot: no router and no app to install.</p>
+        <div class="chips"><span>ESP32</span><span>C++</span><span>Motor control</span></div>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <div class="divider"></div>
-
-  <!-- Experience -->
-  <section id="experience">
-    <div class="section-label">Experience</div>
-    <h2>Where I've <em>Worked</em></h2>
-    <div class="exp-list">
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Feb 2024 — Present</div>
-          <div class="exp-company">LearnOBots<br/>NSTP, Islamabad</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Senior STEAM Engineer (AI & Robotics)</div>
-          <div class="exp-desc">Designed and delivered AI, ML, and robotics training programs reaching 500+ students, teachers, and professionals across Pakistan. Built STEAM curricula for the Federal Directorate of Education, Roots Millennium Schools, PISES Riyadh, and the US Embassy's Freedom STEAM Builder Program. Trained educators in Islamabad, Quetta, and Narowal.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">Python</span>
-            <span class="exp-tag">Machine Learning</span>
-            <span class="exp-tag">Arduino</span>
-            <span class="exp-tag">Curriculum Design</span>
-            <span class="exp-tag">500+ Learners</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Sep 2024 — Feb 2025</div>
-          <div class="exp-company">Roots Millennium Schools<br/>Islamabad</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">STEM-R Trainer (Robotics Specialist)</div>
-          <div class="exp-desc">Delivered project-based robotics lessons integrating programming and control systems. Facilitated teacher development sessions on STEM pedagogy. Learned to read a room, diagnose where a learner is stuck, and design explanations that meet them there.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">Robotics</span>
-            <span class="exp-tag">PBL</span>
-            <span class="exp-tag">Teacher Training</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Aug 2023</div>
-          <div class="exp-company">PAC Kamra — MRF<br/>Rawalpindi</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Aerospace Trainee Engineer</div>
-          <div class="exp-desc">Observed and supported aircraft and engine overhaul processes at the Mirage Rebuild Factory. Applied engineering principles to complex maintenance and rebuild operations across multiple departments.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">Systems Engineering</span>
-            <span class="exp-tag">MRO</span>
-            <span class="exp-tag">Aerospace</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-meta">
-          <div class="exp-period">Jul — Aug 2022</div>
-          <div class="exp-company">Aeyron Technologies<br/>Islamabad</div>
-        </div>
-        <div class="exp-content">
-          <div class="exp-role">Mechanical Design Intern</div>
-          <div class="exp-desc">Designed automation and robotics systems using 3D CAD (SolidWorks, Creo). Conducted FEA and CFD simulations to optimise mechanical designs for performance and durability.</div>
-          <div class="exp-tags">
-            <span class="exp-tag">SolidWorks</span>
-            <span class="exp-tag">FEA</span>
-            <span class="exp-tag">CFD</span>
-            <span class="exp-tag">Robotics Design</span>
-          </div>
-        </div>
-      </div>
-
+<section class="alt" id="teaching" aria-labelledby="teach-h">
+  <div class="wrap teach">
+    <div class="photos rv">
+      <figure><img src="assets/img/work-training.jpg" width="660" height="803" loading="lazy" alt="Qasim speaking at a teacher training event"><figcaption>Training teachers</figcaption></figure>
+      <figure><img src="assets/img/class-circuits.jpg" width="1000" height="750" loading="lazy" alt="Learners wiring an Arduino circuit on a breadboard"><figcaption>Wiring first circuits</figcaption></figure>
+      <figure><img src="assets/img/class-robot-car.jpg" width="1000" height="951" loading="lazy" alt="A learner testing a robot car they built"><figcaption>A learner's robot car</figcaption></figure>
     </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="contact-inner">
-      <div class="section-label" style="justify-content:center">Contact</div>
-      <h2>Let's <em>Build</em> Something</h2>
-      <p>If you're building in AI, robotics, or embedded systems and need someone who can build it, teach it, or write about it clearly — let's talk. Based in Islamabad. Working globally.</p>
-      <div class="contact-links">
-        <a href="mailto:cassimhossain@gmail.com" class="btn-primary">Send an Email</a>
-        <a href="https://linkedin.com/in/qasimushtaq" target="_blank" class="btn-ghost">LinkedIn</a>
-        <a href="https://ai-meetingsimplify.streamlit.app" target="_blank" class="btn-ghost">Live Demo</a>
-      </div>
+    <div class="rv">
+      <p class="kick">Teaching</p>
+      <h2 id="teach-h">From a first LED to <em>BTEC coursework</em></h2>
+      <p class="lede">I have taught robotics, coding and AI to children, teenagers, teachers and professionals. I find where a learner is stuck and build the explanation, and often the tool, that gets them moving.</p>
+      <ul class="clients">
+        <li>Pak-Turk Maarif International Schools <span>BTEC IT Level 3: Big Data, Artificial Intelligence</span></li>
+        <li>Federal Directorate of Education <span>STEAM curriculum</span></li>
+        <li>US Embassy, Freedom STEAM Builder Program <span>Robotics and AI training</span></li>
+        <li>Roots Millennium Schools <span>Robotics lessons and teacher development</span></li>
+        <li>PISES Riyadh <span>STEAM curriculum</span></li>
+        <li>Teacher training <span>Islamabad, Quetta and Narowal</span></li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Footer -->
-  <footer>
-    <p>© 2026 Qasim Mushtaq — Islamabad, Pakistan</p>
-    <p><a href="https://github.com/cassimhossain" target="_blank">GitHub</a> &nbsp;·&nbsp; <a href="mailto:cassimhossain@gmail.com">cassimhossain@gmail.com</a></p>
-  </footer>
+<section id="experience" aria-labelledby="xp-h">
+  <div class="wrap">
+    <div class="head rv"><div><p class="kick">Experience</p><h2 id="xp-h">Where I've <em>worked</em></h2></div></div>
+    <ol class="xp">
+      <li class="rv"><time class="now">Now</time><h3>Founder and Director<small>Makewell Institute, Islamabad</small></h3><p>Run the institute: courses for four age groups, instructor training, school partnerships, and the platforms the classes use.</p></li>
+      <li class="rv"><time class="now">Now</time><h3>BTEC IT Level 3 Teacher<small>Pak-Turk Maarif International Schools</small></h3><p>Teach Pearson BTEC International Level 3 IT, Units 10 (Big Data) and 21 (Artificial Intelligence), from my own BTEC Hub platform.</p></li>
+      <li class="rv"><time>From Feb 2024</time><h3>Senior STEAM Engineer, AI & Robotics<small>LearnOBots, NSTP Islamabad</small></h3><p>Designed and delivered AI, ML and robotics programmes for 500+ students, teachers and professionals across Pakistan.</p></li>
+      <li class="rv"><time>Sep 2024 to Feb 2025</time><h3>STEM-R Trainer, Robotics<small>Roots Millennium Schools, Islamabad</small></h3><p>Project-based robotics lessons combining programming and control, and teacher sessions on STEM teaching.</p></li>
+      <li class="rv"><time>Aug 2023</time><h3>Aerospace Trainee Engineer<small>PAC Kamra, Mirage Rebuild Factory</small></h3><p>Supported aircraft and engine overhaul across several departments.</p></li>
+      <li class="rv"><time>Jul to Aug 2022</time><h3>Mechanical Design Intern<small>Aeyron Technologies, Islamabad</small></h3><p>Designed automation and robotics systems in SolidWorks and Creo, with FEA and CFD to tune them.</p></li>
+    </ol>
+    <div class="skills rv">
+      <div><h3>AI & data</h3><p>Python, TensorFlow, scikit-learn, OpenCV, LangChain, RAG, Whisper, Groq, Pandas</p></div>
+      <div><h3>Web & apps</h3><p>React, TypeScript, Vite, Electron, Streamlit, FastAPI, Supabase, Cloudflare, Vercel</p></div>
+      <div><h3>Robotics</h3><p>Arduino, ESP32, Raspberry Pi, ROS, sensors and motors, PID control</p></div>
+      <div><h3>Engineering</h3><p>SolidWorks, Creo, ANSYS (FEA and CFD), systems engineering</p></div>
+    </div>
+  </div>
+</section>
+</main>
 
-  <script>
-    // Custom cursor
-    const cursor = document.getElementById('cursor');
-    const ring   = document.getElementById('cursorRing');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-    function animateCursor() {
-      cursor.style.transform = `translate(${mx-4}px, ${my-4}px)`;
-      rx += (mx - rx) * 0.12;
-      ry += (my - ry) * 0.12;
-      ring.style.transform = `translate(${rx-16}px, ${ry-16}px)`;
-      requestAnimationFrame(animateCursor);
-    }
-    animateCursor();
-    document.querySelectorAll('a, button').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        ring.style.width = '48px'; ring.style.height = '48px';
-        ring.style.borderColor = 'rgba(96,165,250,0.7)';
-      });
-      el.addEventListener('mouseleave', () => {
-        ring.style.width = '32px'; ring.style.height = '32px';
-        ring.style.borderColor = 'rgba(96,165,250,0.4)';
-      });
-    });
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <p class="kick">Contact</p>
+    <h2>Building something in AI, robotics or <em>education?</em></h2>
+    <p class="lede">I can build it, teach it, or write about it clearly. Based in Islamabad, working with people anywhere.</p>
+    <div class="cta">
+      <a class="btn solid" href="mailto:cassimhossain@gmail.com">Email me</a>
+      <a class="btn line" href="https://linkedin.com/in/qasimushtaq" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn line" href="https://github.com/cassimhossain" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn line" href="https://makewellinstitute.com/" target="_blank" rel="noopener">Makewell Institute</a>
+    </div>
+    <div class="foot"><span>© 2026 Qasim Mushtaq · Islamabad, Pakistan</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
 
-    // Project filter
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        document.querySelectorAll('.project-card').forEach(card => {
-          if (filter === 'all' || card.dataset.cat === filter) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.opacity = '1';
-          e.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('section > *:not(.section-label):not(h2)').forEach(el => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
-      observer.observe(el);
-    });
-  </script>
+<script>
+  const bar = document.getElementById('top');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>

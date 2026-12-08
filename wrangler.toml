@@ -1,0 +1,8 @@
+# The same site on Cloudflare at qasim.makewellinstitute.com (Cloudflare makes the DNS record).
+#   npx wrangler deploy
+name = "qasim-portfolio"
+compatibility_date = "2025-01-01"
+routes = [{ pattern = "qasim.makewellinstitute.com", custom_domain = true }]
+
+[assets]
+directory = "."
